@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Number Guessing Game</h1>
+    <p class="sub">I'm thinking of a number between <strong id="min-label">1</strong> and <strong id="max-label">100</strong>. Can you guess it?</p>
+
+    <div class="row" aria-live="polite">
+      <form id="game-form" class="row" autocomplete="off">
+        <input id="guess" type="number" inputmode="numeric" placeholder="Enter your guess" min="1" max="100" required />
+        <button class="primary" id="btn-guess" type="submit">Guess</button>
+        <button class="secondary" id="btn-reset" type="button" title="Start a new round">Reset</button>
+      </form>
+    </div>
+
+    <div id="message" class="msg" role="status"></div>
+
+    <div class="stats">
+      <div>Attempts: <strong id="attempts">0</strong></div>
+      <div>Last hint: <strong id="hint">–</strong></div>
+    </div>
+
+    <div class="stack">
+      <div>Previous guesses:</div>
+      <div id="previous" class="pillbox" aria-live="polite"></div>
+    </div>
+
+    <div class="footer">
+      <span class="range">
+        Range:
+        <label>
+          Min <input id="min" type="number" value="1" />
+        </label>
+        <label>
+          Max <input id="max" type="number" value="100" />
+        </label>
+        <button id="apply-range" class="secondary" type="button">Apply</button>
+      </span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
